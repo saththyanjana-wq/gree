@@ -4,6 +4,7 @@ export const sql = neon(process.env.DATABASE_URL);
 let ready;
 export const init = () => ready || (ready = (async () => {
   await sql`CREATE TABLE IF NOT EXISTS site(id int PRIMARY KEY, data jsonb)`;
+  await sql`CREATE TABLE IF NOT EXISTS img(id serial PRIMARY KEY, data text)`;
   await sql`CREATE TABLE IF NOT EXISTS bk(id serial PRIMARY KEY, data jsonb, created timestamptz DEFAULT now())`;
 })());
 const sig = v => crypto.createHmac('sha256', process.env.AUTH_SECRET || '').update(v).digest('hex');
